@@ -23,4 +23,4 @@ Proyecto desarrollado de forma individual para el **Bloque 29: Encapsulación y 
 ### 1. Usar el proyecto en GitHub (GitHub Pages)
 Una vez activado **GitHub Pages** en la rama `main` (carpeta `/ (root)`), el proyecto se puede usar directamente desde el navegador en su enlace público:
 
-`https://herrerasolisp-hub.github.io/<NOMBRE-DE-TU-REPOSITORIO>/`
+https://herrerasolisp-hub.github.io/Reto-29/
