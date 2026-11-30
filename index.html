@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Gestión de Calificaciones Escolares — Bloque 29</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <h1>Sistema de Gestión de Calificaciones</h1>
+    </div>
+  </header>
+
+  <main class="contenedor grid-principal">
+    <!-- Columna izquierda: registro y selección -->
+    <section class="columna">
+      <article class="tarjeta">
+        <h2>1. Registrar Estudiante</h2>
+        <form id="form-estudiante" novalidate>
+          <div class="campo">
+            <label for="nombre-estudiante">Nombre del estudiante</label>
+            <input
+              type="text"
+              id="nombre-estudiante"
+              placeholder="Ej. Sofía Ramírez"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="nivel-estudiante">Nivel escolar</label>
+            <select id="nivel-estudiante">
+              <option value="primaria">Primaria (máx. 6 materias)</option>
+              <option value="secundaria">Secundaria (máx. 8 materias)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primario">Agregar estudiante</button>
+        </form>
+      </article>
+
+      <article class="tarjeta">
+        <h2>2. Seleccionar Estudiante</h2>
+        <div class="campo">
+          <label for="selector-estudiante">Estudiante activo</label>
+          <select id="selector-estudiante"></select>
+        </div>
+        <p id="info-nivel" class="texto-ayuda"></p>
+      </article>
+
+      <article class="tarjeta">
+        <h2>3. Registrar Materia y Calificación</h2>
+        <form id="form-calificacion" novalidate>
+          <div class="campo">
+            <label for="materia">Materia</label>
+            <input
+              type="text"
+              id="materia"
+              placeholder="Ej. Matemáticas"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="calificacion">Calificación (0 a 100)</label>
+            <input
+              type="number"
+              id="calificacion"
+              min="0"
+              max="100"
+              step="0.1"
+              placeholder="Ej. 92.5"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-secundario">Guardar calificación</button>
+        </form>
+        <div id="mensaje-estado" class="mensaje" role="status" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <!-- Columna derecha: boleta en tiempo real -->
+    <section class="columna">
+      <article class="tarjeta boleta">
+        <div class="boleta-cabecera">
+          <div>
+            <span id="badge-nivel" class="badge">Nivel</span>
+            <h2 id="titulo-boleta">Selecciona un estudiante</h2>
+          </div>
+          <div class="promedio-caja">
+            <span class="promedio-etiqueta">Promedio general</span>
+            <strong id="promedio-general" class="promedio-valor">—</strong>
+          </div>
+        </div>
+
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>Materia</th>
+                <th>Calificación</th>
+                <th>Estatus</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-calificaciones">
+              <tr>
+                <td colspan="3" class="vacio">Sin calificaciones registradas aún.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>   
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

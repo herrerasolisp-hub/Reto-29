@@ -1,0 +1,261 @@
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --secondary: #0f766e;
+  --secondary-hover: #115e59;
+  --border: #e2e8f0;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --error-bg: #fee2e2;
+  --error-text: #991b1b;
+  --warn-text: #b45309;
+  --radius: 12px;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.contenedor {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.encabezado {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #fff;
+  padding: 28px 0;
+  margin-bottom: 28px;
+}
+
+.encabezado h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.encabezado p {
+  opacity: 0.9;
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+
+.grid-principal {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 40px;
+}
+
+@media (max-width: 820px) {
+  .grid-principal {
+    grid-template-columns: 1fr;
+  }
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tarjeta {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.tarjeta h2 {
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--text);
+  background-color: #fff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid rgba(37, 99, 235, 0.3);
+  border-color: var(--primary);
+}
+
+.btn {
+  width: 100%;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primario {
+  background-color: var(--primary);
+}
+
+.btn-primario:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-secundario {
+  background-color: var(--secondary);
+}
+
+.btn-secundario:hover {
+  background-color: var(--secondary-hover);
+}
+
+.texto-ayuda {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.mensaje {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  display: none;
+}
+
+.mensaje.visible {
+  display: block;
+}
+
+.mensaje.exito {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+.mensaje.error {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+}
+
+.boleta-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  margin-bottom: 6px;
+}
+
+.promedio-caja {
+  text-align: right;
+  background-color: #f8fafc;
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+
+.promedio-etiqueta {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.promedio-valor {
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.aprobado {
+  color: var(--success-text);
+  font-weight: 600;
+}
+
+.reprobado {
+  color: var(--error-text);
+  font-weight: 600;
+}
+
+.vacio {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px 10px;
+}
+
+.nota-consola {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
